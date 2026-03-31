@@ -1,0 +1,130 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Digital Clearance App Runner service backed by ECR and RDS.
+
+Parameters:
+  ServiceName:
+    Type: String
+    Default: digital-clearance-web
+  AppRunnerVpcConnectorArn:
+    Type: String
+  AppRunnerEcrAccessRoleArn:
+    Type: String
+  EcrRepositoryName:
+    Type: String
+    Default: digital-clearance-backend
+  ImageTag:
+    Type: String
+    Default: prod
+  AppName:
+    Type: String
+    Default: Digital Clearance
+  AppEnv:
+    Type: String
+    Default: production
+  AppDebug:
+    Type: String
+    Default: 'false'
+  AppUrl:
+    Type: String
+    Default: https://placeholder.invalid
+  AppKey:
+    Type: String
+    NoEcho: true
+  LogLevel:
+    Type: String
+    Default: warning
+  DbHost:
+    Type: String
+  DbPort:
+    Type: String
+    Default: '3306'
+  DbDatabase:
+    Type: String
+    Default: digital_clearance
+  DbUsername:
+    Type: String
+    Default: digital_clearance_app
+  DbPassword:
+    Type: String
+    NoEcho: true
+  CurrentSemester:
+    Type: String
+    Default: 1st
+  CurrentAcademicYear:
+    Type: String
+    Default: 2025-2026
+
+Resources:
+  AppRunnerService:
+    Type: AWS::AppRunner::Service
+    Properties:
+      ServiceName: !Ref ServiceName
+      SourceConfiguration:
+        AutoDeploymentsEnabled: true
+        AuthenticationConfiguration:
+          AccessRoleArn: !Ref AppRunnerEcrAccessRoleArn
+        ImageRepository:
+          ImageRepositoryType: ECR
+          ImageIdentifier: !Sub ${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/${EcrRepositoryName}:${ImageTag}
+          ImageConfiguration:
+            Port: '8080'
+            RuntimeEnvironmentVariables:
+              - Name: APP_NAME
+                Value: !Ref AppName
+              - Name: APP_ENV
+                Value: !Ref AppEnv
+              - Name: APP_DEBUG
+                Value: !Ref AppDebug
+              - Name: APP_URL
+                Value: !Ref AppUrl
+              - Name: APP_KEY
+                Value: !Ref AppKey
+              - Name: LOG_CHANNEL
+                Value: stack
+              - Name: LOG_DEPRECATIONS_CHANNEL
+                Value: 'null'
+              - Name: LOG_LEVEL
+                Value: !Ref LogLevel
+              - Name: DB_CONNECTION
+                Value: mysql
+              - Name: DB_HOST
+                Value: !Ref DbHost
+              - Name: DB_PORT
+                Value: !Ref DbPort
+              - Name: DB_DATABASE
+                Value: !Ref DbDatabase
+              - Name: DB_USERNAME
+                Value: !Ref DbUsername
+              - Name: DB_PASSWORD
+                Value: !Ref DbPassword
+              - Name: CACHE_STORE
+                Value: file
+              - Name: FILESYSTEM_DISK
+                Value: local
+              - Name: QUEUE_CONNECTION
+                Value: sync
+              - Name: SESSION_DRIVER
+                Value: file
+              - Name: SESSION_LIFETIME
+                Value: '120'
+              - Name: CLEARANCE_CURRENT_SEMESTER
+                Value: !Ref CurrentSemester
+              - Name: CLEARANCE_CURRENT_ACADEMIC_YEAR
+                Value: !Ref CurrentAcademicYear
+      HealthCheckConfiguration:
+        Protocol: HTTP
+        Path: /login
+        HealthyThreshold: 1
+        UnhealthyThreshold: 5
+        Interval: 10
+        Timeout: 5
+      NetworkConfiguration:
+        EgressConfiguration:
+          EgressType: VPC
+          VpcConnectorArn: !Ref AppRunnerVpcConnectorArn
+
+Outputs:
+  ServiceArn:
+    Value: !GetAtt AppRunnerService.ServiceArn
+  ServiceUrl:
+    Value: !GetAtt AppRunnerService.ServiceUrl

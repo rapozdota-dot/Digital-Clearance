@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.production.example
+.git
+node_modules
+vendor
+tests
+storage/logs
+storage/framework/cache/data
+storage/framework/sessions
+storage/framework/testing
+storage/framework/views

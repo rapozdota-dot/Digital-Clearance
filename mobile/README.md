@@ -31,7 +31,7 @@ adb reverse tcp:8000 tcp:8000
 4. Build with:
 
 ```text
-flutter build apk --release --dart-define=APP_API_BASE_URL=https://your-railway-domain/api
+flutter build apk --release --dart-define=APP_API_BASE_URL=https://your-apprunner-domain/api
 ```
 
 ## Automated tester releases

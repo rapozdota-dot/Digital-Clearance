@@ -75,7 +75,7 @@ class ApiClient {
     }
 
     return 'Unable to reach the deployed backend at ${NetworkConfig.baseUrl}. '
-        'Check your internet connection and confirm the Railway service is running.';
+        'Check your internet connection and confirm the deployed server is running.';
   }
 
   String _timeoutMessage() {
@@ -85,7 +85,7 @@ class ApiClient {
     }
 
     return 'The deployed backend at ${NetworkConfig.baseUrl} did not respond in time. '
-        'Check Railway logs or verify the server is still online.';
+        'Check the server logs or verify the deployment is still online.';
   }
 
   String _tlsHandshakeMessage() {
@@ -94,6 +94,6 @@ class ApiClient {
     }
 
     return 'Secure connection setup failed for ${NetworkConfig.baseUrl}. '
-        'Check the public Railway URL and SSL settings.';
+        'Check the public backend URL and SSL settings.';
   }
 }

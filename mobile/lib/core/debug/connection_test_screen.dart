@@ -69,7 +69,7 @@ class _ConnectionTestScreenState extends State<ConnectionTestScreen> {
                 '3. `${NetworkConfig.adbReverseCommand}` has been run\n'
                 '4. Reinstall the app after changing NetworkConfig'
           : '1. The phone has internet access\n'
-                '2. The Railway deployment is healthy\n'
+                '2. The deployed backend is healthy\n'
                 '3. APP_API_BASE_URL points to the live backend\n'
                 '4. The latest tester APK is installed';
       setState(() {
@@ -130,7 +130,7 @@ class _ConnectionTestScreenState extends State<ConnectionTestScreen> {
                 '2. The USB cable is connected\n'
                 '3. `${NetworkConfig.adbReverseCommand}` is active\n'
                 '4. The app was rebuilt after config changes'
-          : '1. The Railway backend is reachable\n'
+          : '1. The deployed backend is reachable\n'
                 '2. The mobile build points at the live API URL\n'
                 '3. The deployed API has migrated successfully\n'
                 '4. The student credentials are correct';
@@ -206,7 +206,7 @@ class _ConnectionTestScreenState extends State<ConnectionTestScreen> {
                           'Test Student Login stores the returned token in secure storage and can replace the current mobile session.'
                     : 'This build is pointed at the deployed backend. '
                           'Test Student Login stores the returned token in secure storage and can replace the current mobile session. '
-                          'If requests fail, check the Railway deployment and the configured APP_API_BASE_URL.',
+                          'If requests fail, check the App Runner deployment and the configured APP_API_BASE_URL.',
                 style: TextStyle(
                   color: Color(0xFF1B3A6B),
                   fontWeight: FontWeight.w600,
